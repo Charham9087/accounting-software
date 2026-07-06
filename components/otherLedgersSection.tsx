@@ -78,154 +78,152 @@ export default function OtherLedgersDashboard() {
         />
       </Head>
 
-      <div className="min-h-screen bg-gray-100">
+      <div className="min-h-screen bg-slate-50/50 text-slate-900 font-sans antialiased">
+        <main className="p-8">
 
-        <main className="p-6">
-
-          {/* Title */}
-          <div className="flex justify-between items-center mb-8">
-
+          {/* Title Header */}
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
             <div>
-              <h1 className="text-3xl font-bold">
+              <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
                 Other Ledgers
               </h1>
-
-              <p className="text-gray-500 mt-1">
-                Manage secondary accounts,
-                expenses and liabilities
+              <p className="text-sm text-slate-500 mt-1">
+                Manage secondary accounts, expenses and liabilities
               </p>
             </div>
 
-            <button className="bg-black text-white px-5 py-3 rounded-lg flex items-center gap-2">
-              <span className="material-symbols-outlined">
-                add
-              </span>
+            <div className="flex flex-col sm:flex-row w-full sm:w-auto gap-3">
+              <button
+                type="button"
+                className="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white font-medium text-sm px-4 py-2.5 rounded-lg flex items-center justify-center gap-2 shadow-sm transition-all duration-150"
+              >
+                <span
+                  className="material-symbols-outlined text-[18px]"
+                  aria-hidden="true"
+                >
+                  add
+                </span>
+                New Ledger
+              </button>
 
-              New Ledger
-            </button>
-
+              <button
+                type="button"
+                className="w-full sm:w-auto bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 font-medium text-sm px-4 py-2.5 rounded-lg flex items-center justify-center gap-2 shadow-sm transition-all duration-150"
+              >
+                <span
+                  className="material-symbols-outlined text-[18px]"
+                  aria-hidden="true"
+                >
+                  edit_note
+                </span>
+                New Entry
+              </button>
+            </div>
           </div>
 
-          {/* Metrics */}
+          {/* Metrics Row */}
           <div className="grid md:grid-cols-3 gap-6 mb-8">
-
             {metrics.map((item) => (
               <div
                 key={item.id}
-                className="bg-white rounded-xl p-6 shadow"
+                className="bg-white rounded-xl border border-slate-200/80 p-6 shadow-sm flex flex-col justify-between"
               >
-
-                <div className="flex justify-between mb-4">
-
-                  <p className="text-gray-500">
+                <div className="flex justify-between items-start mb-4">
+                  <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">
                     {item.title}
                   </p>
-
-                  <span className="material-symbols-outlined">
+                  <span className="material-symbols-outlined text-slate-400 text-[20px]">
                     {item.icon}
                   </span>
-
                 </div>
 
-                <h2
-                  className={`text-2xl font-bold ${
-                    item.error
-                      ? "text-red-500"
-                      : ""
-                  }`}
-                >
-                  {item.value}
-                </h2>
-
-                <p className="text-gray-500 text-sm mt-2">
-                  {item.subtitle}
-                </p>
-
+                <div>
+                  <h2
+                    className={`text-2xl font-bold tracking-tight ${item.error ? "text-rose-600" : "text-slate-900"
+                      }`}
+                  >
+                    {item.value}
+                  </h2>
+                  <p className="text-xs text-slate-400 mt-1.5 font-medium">
+                    {item.subtitle}
+                  </p>
+                </div>
               </div>
             ))}
-
           </div>
 
-          {/* Ledger Table */}
-          <div className="bg-white rounded-xl shadow overflow-hidden">
+          {/* Ledger Core Data Table */}
+          <div className="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
 
-            <div className="p-5 border-b flex justify-between">
-
-              <h2 className="font-bold">
+            <div className="p-5 border-b border-slate-100 flex justify-between items-center bg-white">
+              <h2 className="font-semibold text-slate-900 text-base">
                 Active Ledgers
               </h2>
 
               <div className="flex gap-2">
-
-                <button>
-                  <span className="material-symbols-outlined">
+                <button className="p-2 border border-slate-200 rounded-lg hover:bg-slate-50 text-slate-500 transition-colors duration-150 flex items-center justify-center">
+                  <span className="material-symbols-outlined text-[20px]">
                     filter_list
                   </span>
                 </button>
 
-                <button>
-                  <span className="material-symbols-outlined">
+                <button className="p-2 border border-slate-200 rounded-lg hover:bg-slate-50 text-slate-500 transition-colors duration-150 flex items-center justify-center">
+                  <span className="material-symbols-outlined text-[20px]">
                     download
                   </span>
                 </button>
-
               </div>
-
             </div>
 
             <div className="overflow-x-auto">
-
-              <table className="w-full">
-
-                <thead className="bg-gray-50">
-
+              <table className="w-full border-collapse text-left">
+                <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 text-xs font-semibold uppercase tracking-wider">
                   <tr>
-                    <th className="p-4 text-left">
-                      Ledger Name
-                    </th>
-
-                    <th>Category</th>
-                    <th>Balance</th>
-                    <th>Last Entry</th>
-                    <th>Action</th>
+                    <th className="p-4 font-semibold text-slate-600">Ledger Name</th>
+                    <th className="p-4 font-semibold text-slate-600">Category</th>
+                    <th className="p-4 font-semibold text-slate-600 text-right">Balance</th>
+                    <th className="p-4 font-semibold text-slate-600 text-center">Last Entry</th>
+                    <th className="p-4 font-semibold text-slate-600 text-right">Action</th>
                   </tr>
-
                 </thead>
 
-                <tbody>
-
+                <tbody className="divide-y divide-slate-100 text-sm">
                   {ledgers.map((ledger) => (
                     <tr
                       key={ledger.id}
-                      className="border-b hover:bg-gray-50"
+                      className="hover:bg-slate-50/60 transition-colors duration-150"
                     >
-                      <td className="p-4">
+                      <td className="p-4 font-medium text-slate-900">
                         {ledger.name}
                       </td>
 
-                      <td>{ledger.category}</td>
-                      <td>{ledger.balance}</td>
-                      <td>{ledger.lastEntry}</td>
+                      <td className="p-4 text-slate-600">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-800">
+                          {ledger.category}
+                        </span>
+                      </td>
 
-                      <td>
-                        <button className="text-blue-500 hover:underline">
+                      <td className="p-4 text-right font-mono text-slate-700 font-medium">
+                        {ledger.balance}
+                      </td>
+
+                      <td className="p-4 text-center font-mono text-slate-500 text-xs">
+                        {ledger.lastEntry}
+                      </td>
+
+                      <td className="p-4 text-right">
+                        <button className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition-colors">
                           View Details
                         </button>
                       </td>
-
                     </tr>
                   ))}
-
                 </tbody>
-
               </table>
-
             </div>
 
           </div>
-
         </main>
-
       </div>
     </>
   );

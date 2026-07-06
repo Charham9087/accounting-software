@@ -1,6 +1,7 @@
 "use client";
 
 import Head from "next/head";
+import Link from "next/link";
 import React from "react";
 
 export default function PurchaseDashboard() {
@@ -62,286 +63,239 @@ export default function PurchaseDashboard() {
         />
       </Head>
 
-      <div className="min-h-screen bg-gray-100">
-
-        {/* Header */}
-
-        <header className="bg-white border-b px-6 py-4 flex justify-between items-center sticky top-0 z-50">
-
+      <div className="min-h-screen bg-slate-50/50 text-slate-900 font-sans antialiased pb-20 md:pb-0">
+        
+        {/* Navigation / Global Header */}
+        <header className="bg-white border-b border-slate-200/80 px-8 py-4 flex justify-between items-center sticky top-0 z-50 shadow-sm/50 backdrop-blur-md bg-white/95">
           <div className="relative hidden md:block w-80">
-
-            <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+            <span className="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 text-[20px]">
               search
             </span>
-
             <input
               type="text"
               placeholder="Search suppliers..."
-              className="w-full border rounded-lg pl-10 pr-4 py-2"
+              className="w-full border border-slate-200 bg-slate-50/50 rounded-lg pl-9 pr-4 py-2 text-sm outline-none placeholder-slate-400 focus:bg-white focus:border-slate-400 transition-all duration-150"
             />
-
           </div>
 
-          <div className="flex items-center gap-4">
-
-            <button>
-              <span className="material-symbols-outlined">
-                notifications
-              </span>
+          <div className="flex items-center gap-5 ml-auto">
+            <button className="text-slate-500 hover:text-slate-800 transition-colors p-1 flex items-center justify-center relative">
+              <span className="material-symbols-outlined text-[22px]">notifications</span>
+              <span className="absolute top-1 right-1 w-2 h-2 bg-indigo-600 rounded-full" />
             </button>
 
-            <button>
-              <span className="material-symbols-outlined">
-                settings
-              </span>
+            <button className="text-slate-500 hover:text-slate-800 transition-colors p-1 flex items-center justify-center">
+              <span className="material-symbols-outlined text-[22px]">settings</span>
             </button>
+
+            <div className="h-5 w-[1px] bg-slate-200" />
 
             <img
               src="https://i.pravatar.cc/40"
-              className="w-10 h-10 rounded-full"
-              alt=""
+              className="w-8 h-8 rounded-full ring-2 ring-slate-100 object-cover"
+              alt="User profile"
             />
-
           </div>
-
         </header>
 
-        {/* Main */}
-
-        <main className="p-6 max-w-7xl mx-auto">
-
-          {/* Title */}
-
-          <div className="flex justify-between items-center mb-8">
-
+        {/* Dashboard Frame Area */}
+        <main className="p-8 max-w-7xl mx-auto">
+          
+          {/* Main Title Banner */}
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
             <div>
-              <h1 className="text-3xl font-bold">
+              <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
                 Purchase Dashboard
               </h1>
-
-              <p className="text-gray-500 mt-2">
-                Manage suppliers, deliveries,
-                and purchase activity
+              <p className="text-sm text-slate-500 mt-1">
+                Manage suppliers, deliveries, and purchase activity
               </p>
             </div>
 
-            <button className="bg-black text-white px-5 py-3 rounded-lg flex items-center gap-2">
-
-              <span className="material-symbols-outlined">
-                post_add
-              </span>
-
-              New Purchase
-
-            </button>
-
+            <div className="flex flex-wrap gap-3 w-full sm:w-auto">
+              <Link
+                href="/BorderSection/new-purchase"
+                className="flex-1 sm:flex-none bg-slate-900 hover:bg-slate-800 text-white font-medium text-sm px-4 py-2.5 rounded-lg flex items-center justify-center gap-2 shadow-sm transition-all duration-150"
+              >
+                <span className="material-symbols-outlined text-[18px]">post_add</span>
+                New Purchase
+              </Link>
+              <Link
+                href="/BorderSection/new-vehicle"
+                className="flex-1 sm:flex-none bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-medium text-sm px-4 py-2.5 rounded-lg flex items-center justify-center gap-2 shadow-sm transition-all duration-150"
+              >
+                <span className="material-symbols-outlined text-[18px]">local_shipping</span>
+                New Vehicle
+              </Link>
+            </div>
           </div>
 
-          {/* Metrics */}
-
+          {/* High-Level Metrics Row */}
           <div className="grid md:grid-cols-3 gap-6 mb-8">
-
-            <div className="bg-white rounded-xl p-6 shadow">
-
-              <div className="flex justify-between mb-4">
-
-                <p className="text-gray-500">
+            
+            <div className="bg-white rounded-xl border border-slate-200/80 p-6 shadow-sm flex flex-col justify-between">
+              <div className="flex justify-between items-start mb-4">
+                <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">
                   Total Purchases
                 </p>
-
-                <span className="material-symbols-outlined">
+                <span className="material-symbols-outlined text-slate-400 text-[20px]">
                   payments
                 </span>
-
               </div>
-
-              <h2 className="text-3xl font-bold">
-                120.76 MT
-              </h2>
-
-              <p className="text-green-600 mt-2">
-                ↑ 8.5%
-              </p>
-
+              <div>
+                <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+                  120.76 MT
+                </h2>
+                <p className="text-xs font-semibold text-emerald-600 mt-1.5 flex items-center gap-0.5">
+                  <span>&uarr;</span> 8.5% <span className="text-slate-400 font-normal ml-1">vs last month</span>
+                </p>
+              </div>
             </div>
 
-            <div className="bg-white rounded-xl p-6 shadow">
-
-              <div className="flex justify-between mb-4">
-
-                <p className="text-gray-500">
+            <div className="bg-white rounded-xl border border-slate-200/80 p-6 shadow-sm flex flex-col justify-between">
+              <div className="flex justify-between items-start mb-4">
+                <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">
                   Pending Delivery
                 </p>
-
-                <span className="material-symbols-outlined">
+                <span className="material-symbols-outlined text-slate-400 text-[20px]">
                   local_shipping
                 </span>
-
               </div>
-
-              <h2 className="text-3xl font-bold">
-                520 MT
-              </h2>
-
+              <div>
+                <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+                  520 MT
+                </h2>
+                <p className="text-xs text-slate-400 mt-1.5 font-medium">
+                  In-transit volume
+                </p>
+              </div>
             </div>
 
-            <div className="bg-white rounded-xl p-6 shadow">
-
-              <div className="flex justify-between mb-4">
-
-                <p className="text-gray-500">
+            <div className="bg-white rounded-xl border border-slate-200/80 p-6 shadow-sm flex flex-col justify-between">
+              <div className="flex justify-between items-start mb-4">
+                <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">
                   Active Suppliers
                 </p>
-
-                <span className="material-symbols-outlined">
+                <span className="material-symbols-outlined text-slate-400 text-[20px]">
                   store
                 </span>
-
               </div>
-
-              <h2 className="text-3xl font-bold">
-                15
-              </h2>
-
-              <p className="text-gray-500">
-                Partners
-              </p>
-
+              <div>
+                <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+                  15
+                </h2>
+                <p className="text-xs text-slate-400 mt-1.5 font-medium">
+                  Verified partners
+                </p>
+              </div>
             </div>
 
           </div>
 
-          {/* Main Grid */}
-
+          {/* Master Grid Split Workspace */}
           <div className="grid lg:grid-cols-3 gap-6">
 
-            {/* Purchase Table */}
-
-            <div className="lg:col-span-2 bg-white rounded-xl shadow overflow-hidden">
-
-              <div className="p-5 border-b flex justify-between">
-
-                <h3 className="font-bold">
+            {/* Core Ledger Data Table */}
+            <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
+              <div className="p-5 border-b border-slate-100 flex justify-between items-center bg-white">
+                <h3 className="font-semibold text-slate-900 text-base">
                   Completed Purchase Deals
                 </h3>
-
                 <a
                   href="#"
-                  className="text-blue-500"
+                  className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition-colors"
                 >
                   View Ledger
                 </a>
-
               </div>
 
-              <table className="w-full">
-
-                <thead className="bg-gray-100">
-
-                  <tr>
-                    <th className="p-4 text-left">
-                      Deal
-                    </th>
-
-                    <th>Date</th>
-                    <th>Supplier</th>
-                    <th>Volume</th>
-                    <th>Amount</th>
-                  </tr>
-
-                </thead>
-
-                <tbody>
-
-                  {purchaseDeals.map((deal) => (
-                    <tr
-                      key={deal.id}
-                      className="border-b hover:bg-gray-50"
-                    >
-                      <td className="p-4">
-                        {deal.id}
-                      </td>
-
-                      <td>{deal.date}</td>
-                      <td>{deal.supplier}</td>
-                      <td>{deal.volume}</td>
-                      <td>{deal.amount}</td>
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse text-left">
+                  <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 text-xs font-semibold uppercase tracking-wider">
+                    <tr>
+                      <th className="p-4 font-semibold text-slate-600">Deal</th>
+                      <th className="p-4 font-semibold text-slate-600">Date</th>
+                      <th className="p-4 font-semibold text-slate-600">Supplier</th>
+                      <th className="p-4 font-semibold text-slate-600 text-right">Volume</th>
+                      <th className="p-4 font-semibold text-slate-600 text-right">Amount</th>
                     </tr>
-                  ))}
+                  </thead>
 
-                </tbody>
-
-              </table>
-
+                  <tbody className="divide-y divide-slate-100 text-sm">
+                    {purchaseDeals.map((deal) => (
+                      <tr
+                        key={deal.id}
+                        className="hover:bg-slate-50/60 transition-colors duration-150"
+                      >
+                        <td className="p-4 font-mono font-medium text-indigo-600 text-xs tracking-wide">
+                          {deal.id}
+                        </td>
+                        <td className="p-4 text-slate-500 text-xs whitespace-nowrap">
+                          {deal.date}
+                        </td>
+                        <td className="p-4 font-medium text-slate-900">
+                          {deal.supplier}
+                        </td>
+                        <td className="p-4 text-right font-mono font-medium text-slate-700">
+                          {deal.volume}
+                        </td>
+                        <td className="p-4 text-right font-mono font-semibold text-slate-900">
+                          {deal.amount}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
 
-            {/* Arrivals */}
-
-            <div className="bg-white rounded-xl shadow">
-
-              <div className="p-5 border-b">
-
-                <h3 className="font-bold">
+            {/* Logistics/Arrivals Stream Container */}
+            <div className="bg-white rounded-xl border border-slate-200/80 shadow-sm flex flex-col">
+              <div className="p-5 border-b border-slate-100">
+                <h3 className="font-semibold text-slate-900 text-base">
                   Arrivals Today
                 </h3>
-
               </div>
 
-              <div className="p-5 space-y-4">
-
+              <div className="p-5 space-y-3 overflow-y-auto max-h-[380px]">
                 {arrivals.map((arrival) => (
                   <div
                     key={arrival.id}
-                    className="border rounded-lg p-4"
+                    className="border border-slate-100 bg-white rounded-xl p-4 shadow-sm hover:border-slate-200 transition-colors flex items-start justify-between gap-4"
                   >
-                    <div className="flex justify-between">
-
-                      <div className="flex gap-2">
-
-                        <span className="material-symbols-outlined">
+                    <div className="flex gap-3">
+                      <div className="p-2 bg-slate-50 border border-slate-100 text-slate-500 rounded-lg flex items-center justify-center self-start">
+                        <span className="material-symbols-outlined text-[20px]">
                           local_shipping
                         </span>
-
-                        <div>
-
-                          <h4 className="font-semibold">
-                            {arrival.id}
-                          </h4>
-
-                          <p className="text-sm text-gray-500">
-                            {arrival.supplier}
-                          </p>
-
-                        </div>
-
                       </div>
 
-                      <div className="text-sm text-gray-500 flex gap-1">
-
-                        <span className="material-symbols-outlined text-sm">
-                          schedule
-                        </span>
-
-                        {arrival.time}
-
+                      <div>
+                        <h4 className="font-semibold text-sm text-slate-900 tracking-wide">
+                          {arrival.id}
+                        </h4>
+                        <p className="text-xs text-slate-500 mt-0.5">
+                          {arrival.supplier}
+                        </p>
                       </div>
+                    </div>
 
+                    <div className="text-xs font-medium text-slate-400 bg-slate-50 border border-slate-100 px-2 py-1 rounded-md flex items-center gap-1 shrink-0 whitespace-nowrap">
+                      <span className="material-symbols-outlined text-[14px]">
+                        schedule
+                      </span>
+                      {arrival.time}
                     </div>
                   </div>
                 ))}
-
               </div>
-
             </div>
 
           </div>
-
         </main>
 
-        {/* Mobile Bottom Navigation */}
-
-        <nav className="md:hidden fixed bottom-0 w-full bg-white border-t flex justify-around py-3">
-
+        {/* Executive Fixed Mobile Bottom Navigation Bar */}
+        <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 border-t border-slate-200 flex justify-around py-2.5 backdrop-blur-md z-50 shadow-lg">
           {[
             ["local_shipping", "Tracking"],
             ["payments", "Purchase"],
@@ -351,18 +305,12 @@ export default function PurchaseDashboard() {
             <a
               key={text}
               href="#"
-              className="flex flex-col items-center"
+              className="flex flex-col items-center gap-0.5 text-slate-500 hover:text-slate-900 transition-colors"
             >
-              <span className="material-symbols-outlined">
-                {icon}
-              </span>
-
-              <span className="text-xs">
-                {text}
-              </span>
+              <span className="material-symbols-outlined text-[22px]">{icon}</span>
+              <span className="text-[10px] font-medium tracking-wide">{text}</span>
             </a>
           ))}
-
         </nav>
 
       </div>
