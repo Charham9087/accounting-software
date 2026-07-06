@@ -1,22 +1,19 @@
 "use client";
 
-import React, { useState, FormEvent, ChangeEvent } from "react";
+import React, { useState, ChangeEvent } from "react";
 import Head from "next/head";
+import { useRouter } from "next/navigation";
+import { handleDummyAction, handleLoginSubmit } from "@/components/componentFunctions";
 
 export default function Login(): React.JSX.Element {
+  const router = useRouter();
   const [employeeId, setEmployeeId] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
 
-  const handleSubmit = (
-    event: FormEvent<HTMLFormElement>
-  ): void => {
-    event.preventDefault();
-
-    console.log({
-      employeeId,
-      password,
-      rememberMe,
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>): void => {
+    handleLoginSubmit(event, { employeeId, password, rememberMe }, () => {
+      router.push("/fleetManagemantsection");
     });
   };
 
@@ -147,12 +144,13 @@ export default function Login(): React.JSX.Element {
                   </span>
                 </label>
 
-                <a
-                  href="#"
+                <button
+                  type="button"
+                  onClick={() => handleDummyAction("Forgot Password", { section: "Login" })}
                   className="text-blue-600 text-sm hover:underline"
                 >
                   Forgot Password?
-                </a>
+                </button>
 
               </div>
 
@@ -176,7 +174,7 @@ export default function Login(): React.JSX.Element {
 
         {/* Footer */}
         <footer className="relative z-20 bg-white border-t p-4 text-center text-sm">
-          © 2024 Qaswa Petroleum Pvt Ltd. All rights reserved.
+          &copy; 2024 Qaswa Petroleum Pvt Ltd. All rights reserved.
         </footer>
       </div>
     </>

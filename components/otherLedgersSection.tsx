@@ -1,7 +1,9 @@
 "use client";
 
 import Head from "next/head";
+import Link from "next/link";
 import React, { useState } from "react";
+import { handleDummyAction } from "@/components/componentFunctions";
 
 export default function OtherLedgersDashboard() {
   const metrics = [
@@ -93,31 +95,9 @@ export default function OtherLedgersDashboard() {
             </div>
 
             <div className="flex flex-col sm:flex-row w-full sm:w-auto gap-3">
-              <button
-                type="button"
-                className="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white font-medium text-sm px-4 py-2.5 rounded-lg flex items-center justify-center gap-2 shadow-sm transition-all duration-150"
-              >
-                <span
-                  className="material-symbols-outlined text-[18px]"
-                  aria-hidden="true"
-                >
-                  add
-                </span>
-                New Ledger
-              </button>
+              <Link href="/otherLedgerSection/new-ledger" className="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white font-medium text-sm px-4 py-2.5 rounded-lg flex items-center justify-center gap-2 shadow-sm transition-all duration-150"><span className="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>New Ledger</Link>
 
-              <button
-                type="button"
-                className="w-full sm:w-auto bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 font-medium text-sm px-4 py-2.5 rounded-lg flex items-center justify-center gap-2 shadow-sm transition-all duration-150"
-              >
-                <span
-                  className="material-symbols-outlined text-[18px]"
-                  aria-hidden="true"
-                >
-                  edit_note
-                </span>
-                New Entry
-              </button>
+              <Link href="/otherLedgerSection/new-entry" className="w-full sm:w-auto bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 font-medium text-sm px-4 py-2.5 rounded-lg flex items-center justify-center gap-2 shadow-sm transition-all duration-150"><span className="material-symbols-outlined text-[18px]" aria-hidden="true">edit_note</span>New Entry</Link>
             </div>
           </div>
 
@@ -161,17 +141,9 @@ export default function OtherLedgersDashboard() {
               </h2>
 
               <div className="flex gap-2">
-                <button className="p-2 border border-slate-200 rounded-lg hover:bg-slate-50 text-slate-500 transition-colors duration-150 flex items-center justify-center">
-                  <span className="material-symbols-outlined text-[20px]">
-                    filter_list
-                  </span>
-                </button>
+                <button type="button" onClick={() => handleDummyAction("Filter active ledgers", { section: "Other Ledgers" })} className="p-2 border border-slate-200 rounded-lg hover:bg-slate-50 text-slate-500 transition-colors duration-150 flex items-center justify-center"><span className="material-symbols-outlined text-[20px]">filter_list</span></button>
 
-                <button className="p-2 border border-slate-200 rounded-lg hover:bg-slate-50 text-slate-500 transition-colors duration-150 flex items-center justify-center">
-                  <span className="material-symbols-outlined text-[20px]">
-                    download
-                  </span>
-                </button>
+                <button type="button" onClick={() => handleDummyAction("Download active ledgers", { section: "Other Ledgers" })} className="p-2 border border-slate-200 rounded-lg hover:bg-slate-50 text-slate-500 transition-colors duration-150 flex items-center justify-center"><span className="material-symbols-outlined text-[20px]">download</span></button>
               </div>
             </div>
 
@@ -212,9 +184,7 @@ export default function OtherLedgersDashboard() {
                       </td>
 
                       <td className="p-4 text-right">
-                        <button className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition-colors">
-                          View Details
-                        </button>
+                        <button type="button" onClick={() => handleDummyAction("View ledger details", { section: "Other Ledgers" })} className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition-colors">View Details</button>
                       </td>
                     </tr>
                   ))}

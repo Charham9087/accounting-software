@@ -3,6 +3,7 @@
 import Head from "next/head";
 import Link from "next/link";
 import React from "react";
+import { handleDummyAction } from "@/components/componentFunctions";
 
 export default function PurchaseDashboard() {
   const purchaseDeals = [
@@ -79,12 +80,12 @@ export default function PurchaseDashboard() {
           </div>
 
           <div className="flex items-center gap-5 ml-auto">
-            <button className="text-slate-500 hover:text-slate-800 transition-colors p-1 flex items-center justify-center relative">
+            <button type="button" onClick={() => handleDummyAction("Notifications", { section: "Border" })} className="text-slate-500 hover:text-slate-800 transition-colors p-1 flex items-center justify-center relative">
               <span className="material-symbols-outlined text-[22px]">notifications</span>
               <span className="absolute top-1 right-1 w-2 h-2 bg-indigo-600 rounded-full" />
             </button>
 
-            <button className="text-slate-500 hover:text-slate-800 transition-colors p-1 flex items-center justify-center">
+            <button type="button" onClick={() => handleDummyAction("Settings", { section: "Border" })} className="text-slate-500 hover:text-slate-800 transition-colors p-1 flex items-center justify-center">
               <span className="material-symbols-outlined text-[22px]">settings</span>
             </button>
 
@@ -202,7 +203,7 @@ export default function PurchaseDashboard() {
                   Completed Purchase Deals
                 </h3>
                 <a
-                  href="#"
+                  href="/BorderSection/arrivals"
                   className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition-colors"
                 >
                   View Ledger
@@ -304,7 +305,7 @@ export default function PurchaseDashboard() {
           ].map(([icon, text]) => (
             <a
               key={text}
-              href="#"
+              href="/BorderSection/arrivals"
               className="flex flex-col items-center gap-0.5 text-slate-500 hover:text-slate-900 transition-colors"
             >
               <span className="material-symbols-outlined text-[22px]">{icon}</span>

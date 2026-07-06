@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { handleDummyAction } from "@/components/componentFunctions";
 
 export default function SideNavBar() {
   const pathname = usePathname();
@@ -98,6 +99,8 @@ export default function SideNavBar() {
       <div className="mt-auto px-3 pb-6 space-y-2">
 
         <button
+          type="button"
+          onClick={() => handleDummyAction("Settings", { section: "Sidebar" })}
           className={`flex items-center ${
             collapsed ? "justify-center" : "gap-3"
           } w-full px-4 py-3 rounded-lg hover:bg-gray-50`}
@@ -110,6 +113,8 @@ export default function SideNavBar() {
         </button>
 
         <button
+          type="button"
+          onClick={() => handleDummyAction("Support", { section: "Sidebar" })}
           className={`flex items-center ${
             collapsed ? "justify-center" : "gap-3"
           } w-full px-4 py-3 rounded-lg hover:bg-gray-50`}

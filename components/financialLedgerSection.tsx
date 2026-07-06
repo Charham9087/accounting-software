@@ -1,6 +1,7 @@
 "use client";
 
 import Head from "next/head";
+import Link from "next/link";
 import React, { useState } from "react";
 
 export default function FinancialLedgers() {
@@ -48,15 +49,9 @@ export default function FinancialLedgers() {
 
             {/* Quick Actions Bar */}
             <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
-              <button className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-medium text-sm rounded-lg shadow-sm transition-all duration-150">
-                <span className="material-symbols-outlined text-[18px]">add</span>
-                New  Entry
-              </button>
+              <Link href="/financialLedgersSection/new-sales-entry" className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-medium text-sm rounded-lg shadow-sm transition-all duration-150"><span className="material-symbols-outlined text-[18px]">add</span>New Entry</Link>
 
-              <button className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-medium text-sm rounded-lg shadow-sm transition-all duration-150">
-                <span className="material-symbols-outlined text-[18px]">download</span>
-                Export Statement
-              </button>
+              <Link href="/financialLedgersSection/export-statement" className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-medium text-sm rounded-lg shadow-sm transition-all duration-150"><span className="material-symbols-outlined text-[18px]">download</span>Export Statement</Link>
 
               <div className="relative w-full sm:w-auto min-w-[150px]">
                 <select
@@ -93,10 +88,7 @@ export default function FinancialLedgers() {
                   </h3>
                 </div>
 
-                <button className="flex items-center gap-1 px-3 py-1.5 bg-slate-50 border border-slate-200 hover:bg-slate-100 text-slate-700 font-medium rounded-lg text-xs transition-colors duration-150">
-                  <span className="material-symbols-outlined text-[16px]">add</span>
-                  Add Bank
-                </button>
+                <Link href="/financialLedgersSection/add-bank" className="flex items-center gap-1 px-3 py-1.5 bg-slate-50 border border-slate-200 hover:bg-slate-100 text-slate-700 font-medium rounded-lg text-xs transition-colors duration-150"><span className="material-symbols-outlined text-[16px]">add</span>Add Bank</Link>
               </div>
 
               {/* Aggregated Pool Data */}

@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { handleDummyAction, handleFormPreview } from "@/components/componentFunctions";
 
 type Action = {
   label: string;
@@ -109,7 +112,7 @@ export default function DashboardSubPage({
                     {content}
                   </Link>
                 ) : (
-                  <button key={action.label} className={className}>
+                  <button key={action.label} type="button" onClick={() => handleDummyAction(action.label, { section: eyebrow })} className={className}>
                     {content}
                   </button>
                 );
@@ -166,16 +169,8 @@ export default function DashboardSubPage({
                     )}
                   </div>
                   <div className="flex gap-2">
-                    <button className="p-2 border border-slate-200 rounded-lg hover:bg-slate-50 text-slate-500 transition-colors duration-150 flex items-center justify-center">
-                      <span className="material-symbols-outlined text-[20px]">
-                        filter_list
-                      </span>
-                    </button>
-                    <button className="p-2 border border-slate-200 rounded-lg hover:bg-slate-50 text-slate-500 transition-colors duration-150 flex items-center justify-center">
-                      <span className="material-symbols-outlined text-[20px]">
-                        download
-                      </span>
-                    </button>
+                    <button type="button" onClick={() => handleDummyAction("Filter table", { section: title })} className="p-2 border border-slate-200 rounded-lg hover:bg-slate-50 text-slate-500 transition-colors duration-150 flex items-center justify-center"><span className="material-symbols-outlined text-[20px]">filter_list</span></button>
+                    <button type="button" onClick={() => handleDummyAction("Download table", { section: title })} className="p-2 border border-slate-200 rounded-lg hover:bg-slate-50 text-slate-500 transition-colors duration-150 flex items-center justify-center"><span className="material-symbols-outlined text-[20px]">download</span></button>
                   </div>
                 </div>
 
@@ -270,12 +265,8 @@ export default function DashboardSubPage({
                   ))}
                 </div>
                 <div className="px-6 py-4 border-t border-slate-100 bg-slate-50/50 flex justify-end gap-3">
-                  <button className="border border-slate-200 bg-white text-slate-700 text-sm font-medium px-4 py-2.5 rounded-lg shadow-sm">
-                    Save Draft
-                  </button>
-                  <button className="bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-lg shadow-sm">
-                    Submit Preview
-                  </button>
+                  <button type="button" onClick={() => handleFormPreview("Save Draft", title)} className="border border-slate-200 bg-white text-slate-700 text-sm font-medium px-4 py-2.5 rounded-lg shadow-sm">Save Draft</button>
+                  <button type="button" onClick={() => handleFormPreview("Submit Preview", title)} className="bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-lg shadow-sm">Submit Preview</button>
                 </div>
               </div>
             )}

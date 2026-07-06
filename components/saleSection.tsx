@@ -3,6 +3,7 @@
 import Head from "next/head";
 import Link from "next/link";
 import React, { useState } from "react";
+import { handleDummyAction } from "@/components/componentFunctions";
 
 export default function SalesDashboard() {
   const [search, setSearch] = useState("");
@@ -215,7 +216,7 @@ export default function SalesDashboard() {
                 </h3>
 
                 <div className="flex gap-3 w-full sm:w-auto">
-                  <button className="flex items-center gap-2 border border-slate-200 hover:bg-slate-50 px-3.5 py-2 rounded-lg text-sm text-slate-600 font-medium shadow-sm transition-colors duration-150">
+                  <button type="button" onClick={() => handleDummyAction("Filter customer records", { section: "Sales" })} className="flex items-center gap-2 border border-slate-200 hover:bg-slate-50 px-3.5 py-2 rounded-lg text-sm text-slate-600 font-medium shadow-sm transition-colors duration-150">
                     <span className="material-symbols-outlined text-[18px]">filter_list</span>
                     Filter
                   </button>

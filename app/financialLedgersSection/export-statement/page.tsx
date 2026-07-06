@@ -10,8 +10,8 @@ export default function ExportStatementPage() {
       backLabel="Back to Financial Ledgers"
       actions={[{ label: "Generate Preview", icon: "download", primary: true }]}
       fields={[
-        { label: "Statement Type", placeholder: "Bank / business ledger", icon: "article" },
-        { label: "Account", placeholder: "Select account", icon: "account_balance" },
+        { label: "Statement Type", placeholder: "Select statement type", icon: "article", options: ["Bank Statement", "Business Ledger", "Customer Ledger", "Supplier Ledger", "Fleet Ledger"] },
+        { label: "Account", placeholder: "Select account", icon: "account_balance", options: ["HBL Main Account", "Meezan Bank", "Apex Energy", "Titan Mfg Inc.", "Fleet Ledger"] },
         { label: "Start Date", placeholder: "From", icon: "event" },
         { label: "End Date", placeholder: "To", icon: "event" },
       ]}

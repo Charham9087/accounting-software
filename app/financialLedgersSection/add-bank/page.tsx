@@ -10,12 +10,12 @@ export default function AddBankPage() {
       backLabel="Back to Financial Ledgers"
       actions={[{ label: "Save Bank", icon: "add", primary: true }]}
       fields={[
-        { label: "Bank Name", placeholder: "Enter bank name", icon: "account_balance" },
+        { label: "Bank Name", placeholder: "Select bank", icon: "account_balance", options: ["Habib Bank", "Meezan Bank", "United Bank", "Bank Alfalah", "Cash in Hand"] },
         { label: "Account Title", placeholder: "Account holder", icon: "badge" },
         { label: "Account Number", placeholder: "Bank account number", icon: "tag" },
         { label: "Opening Balance", placeholder: "Initial balance", icon: "payments" },
-        { label: "Branch", placeholder: "Branch name", icon: "location_on" },
-        { label: "Verification", placeholder: "Verified / unverified", icon: "verified" },
+        { label: "Branch", placeholder: "Select branch", icon: "location_on", options: ["Karachi Main", "Lahore Operations", "Quetta Border Desk", "Islamabad Corporate"] },
+        { label: "Verification", placeholder: "Select verification", icon: "verified", options: ["Verified", "Unverified", "Pending Documents"] },
       ]}
       metrics={[
         { label: "Total Banks", value: "2", note: "Current setup", icon: "account_balance" },

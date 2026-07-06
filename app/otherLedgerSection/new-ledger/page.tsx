@@ -11,10 +11,10 @@ export default function NewOtherLedgerPage() {
       actions={[{ label: "Save Ledger", icon: "add", primary: true }]}
       fields={[
         { label: "Ledger Name", placeholder: "Enter ledger name", icon: "receipt_long" },
-        { label: "Category", placeholder: "Expense / payroll / liability", icon: "category" },
+        { label: "Category", placeholder: "Select category", icon: "category", options: ["Operating Expense", "Payroll", "Liability", "Inventory", "Fuel Log", "Tax"] },
         { label: "Opening Balance", placeholder: "Enter amount", icon: "payments" },
         { label: "Entry Date", placeholder: "Select date", icon: "event" },
-        { label: "Cost Center", placeholder: "Assign cost center", icon: "business_center" },
+        { label: "Cost Center", placeholder: "Select cost center", icon: "business_center", options: ["Head Office", "Fleet Operations", "Border Operations", "Sales Desk", "Purchase Desk"] },
         { label: "Remarks", placeholder: "Ledger notes", icon: "notes" },
       ]}
     />

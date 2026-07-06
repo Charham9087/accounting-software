@@ -10,11 +10,11 @@ export default function NewSalesEntryPage() {
       backLabel="Back to Financial Ledgers"
       actions={[{ label: "Post Preview", icon: "add", primary: true }]}
       fields={[
-        { label: "Account", placeholder: "Select ledger account", icon: "account_balance" },
+        { label: "Account", placeholder: "Select ledger account", icon: "account_balance", options: ["Sales Receivable", "Purchase Payable", "Fleet Expense", "Tax Liability", "Bank Charges"] },
         { label: "Reference", placeholder: "Invoice or voucher number", icon: "tag" },
         { label: "Debit", placeholder: "Debit amount", icon: "south_west" },
         { label: "Credit", placeholder: "Credit amount", icon: "north_east" },
-        { label: "Bank", placeholder: "Select bank", icon: "account_balance_wallet" },
+        { label: "Bank", placeholder: "Select bank", icon: "account_balance_wallet", options: ["HBL Main Account", "Meezan Collection Account", "UBL Main Account", "Cash in Hand"] },
         { label: "Remarks", placeholder: "Entry notes", icon: "notes" },
       ]}
       metrics={[

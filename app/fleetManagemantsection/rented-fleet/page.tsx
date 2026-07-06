@@ -8,7 +8,7 @@ export default function RentedFleetPage() {
       description="Transporter-linked fleet view with operating regions and compliance status."
       backHref="/fleetManagemantsection"
       backLabel="Back to Fleet Overview"
-      actions={[{ label: "Add Rented Vehicle", icon: "add", primary: true }]}
+      actions={[{ label: "Add Rented Vehicle", href: "/fleetManagemantsection/new-rented-vehicle", icon: "add", primary: true }]}
       table={{
         title: "Rented Fleet Records",
         columns: ["Transporter", "Vehicle", "Region", "Tax", "Status"],

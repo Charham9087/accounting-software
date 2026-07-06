@@ -1,5 +1,7 @@
 "use client";
+import Link from "next/link";
 import React, { useState } from "react";
+import { handleDummyAction } from "@/components/componentFunctions";
 
 export default function LpgFleetDashboard() {
   const [ownedSearch, setOwnedSearch] = useState("");
@@ -112,16 +114,9 @@ export default function LpgFleetDashboard() {
 
           <div className="flex flex-wrap gap-3">
 
-            <button className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-white text-slate-700 border border-slate-200 rounded-lg shadow-sm hover:bg-slate-50">
-              <span className="material-symbols-outlined text-lg mr-2 text-slate-400">
-                receipt_long
-              </span>
-              View Ledgers
-            </button>
+            <Link href="/fleetManagemantsection/view-ledgers" className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-white text-slate-700 border border-slate-200 rounded-lg shadow-sm hover:bg-slate-50"><span className="material-symbols-outlined text-lg mr-2 text-slate-400">receipt_long</span>View Ledgers</Link>
 
-            <button className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-white text-slate-700 border border-slate-200 rounded-lg shadow-sm hover:bg-slate-50">
-              Export Report
-            </button>
+            <Link href="/fleetManagemantsection/view-ledgers" className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-white text-slate-700 border border-slate-200 rounded-lg shadow-sm hover:bg-slate-50">Export Report</Link>
 
           </div>
 
@@ -173,15 +168,8 @@ export default function LpgFleetDashboard() {
 
             <div className="flex gap-3 flex-wrap">
 
-              <button className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-white text-slate-700 border border-slate-200 rounded-lg shadow-sm hover:bg-slate-50">
-                <span className="material-symbols-outlined text-lg mr-2 text-slate-400">
-                  add
-                </span>
-                Add
-              </button>
-              <button
-                type="button"
-                className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-white text-slate-700 border border-slate-200 rounded-lg shadow-sm hover:bg-slate-50 transition-colors"
+              <Link href="/fleetManagemantsection/new-owned-vehicle" className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-white text-slate-700 border border-slate-200 rounded-lg shadow-sm hover:bg-slate-50"><span className="material-symbols-outlined text-lg mr-2 text-slate-400">add</span>Add</Link>
+              <button type="button" onClick={() => handleDummyAction("Edit fleet record", { section: "Fleet" })} className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-white text-slate-700 border border-slate-200 rounded-lg shadow-sm hover:bg-slate-50 transition-colors"
               >
                 <span
                   className="material-symbols-outlined text-lg mr-2 text-slate-400"
@@ -192,7 +180,7 @@ export default function LpgFleetDashboard() {
                 Edit
               </button>
 
-              <button className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-slate-900 text-white rounded-lg shadow-sm hover:bg-slate-800">
+              <button type="button" onClick={() => handleDummyAction("Filter fleet view", { section: "Fleet" })} className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-slate-900 text-white rounded-lg shadow-sm hover:bg-slate-800">
                 <span className="material-symbols-outlined text-lg mr-2 text-slate-400">
                   filter_list
                 </span>
@@ -253,11 +241,7 @@ export default function LpgFleetDashboard() {
                     <td className="px-6 py-4">{row.status}</td>
 
                     <td className="px-6 py-4">
-                      <button>
-                        <span className="material-symbols-outlined">
-                          more_vert
-                        </span>
-                      </button>
+                      <button type="button" onClick={() => handleDummyAction("Vehicle row menu", { section: "Fleet" })}><span className="material-symbols-outlined">more_vert</span></button>
                     </td>
 
                   </tr>
@@ -282,15 +266,8 @@ export default function LpgFleetDashboard() {
 
             <div className="flex gap-3 flex-wrap">
 
-              <button className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-white text-slate-700 border border-slate-200 rounded-lg shadow-sm hover:bg-slate-50">
-                <span className="material-symbols-outlined text-lg mr-2 text-slate-400">
-                  add
-                </span>
-                Add
-              </button>
-                 <button
-                type="button"
-                className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-white text-slate-700 border border-slate-200 rounded-lg shadow-sm hover:bg-slate-50 transition-colors"
+              <Link href="/fleetManagemantsection/new-rented-vehicle" className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-white text-slate-700 border border-slate-200 rounded-lg shadow-sm hover:bg-slate-50"><span className="material-symbols-outlined text-lg mr-2 text-slate-400">add</span>Add</Link>
+                 <button type="button" onClick={() => handleDummyAction("Edit fleet record", { section: "Fleet" })} className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-white text-slate-700 border border-slate-200 rounded-lg shadow-sm hover:bg-slate-50 transition-colors"
               >
                 <span
                   className="material-symbols-outlined text-lg mr-2 text-slate-400"
@@ -301,7 +278,7 @@ export default function LpgFleetDashboard() {
                 Edit
               </button>
 
-              <button className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-slate-900 text-white rounded-lg shadow-sm hover:bg-slate-800">
+              <button type="button" onClick={() => handleDummyAction("Filter fleet view", { section: "Fleet" })} className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-slate-900 text-white rounded-lg shadow-sm hover:bg-slate-800">
                 <span className="material-symbols-outlined text-lg mr-2 text-slate-400">
                   filter_list
                 </span>
